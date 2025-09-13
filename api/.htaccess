@@ -1,0 +1,10 @@
+Options -Indexes
+<IfModule mod_autoindex.c>
+  IndexOptions -FancyIndexing
+</IfModule>
+
+# Prevent access to markdown and other non-PHP sources
+<FilesMatch "\.(md|markdown|txt|ini|log)$">
+  Require all denied
+</FilesMatch>
+

@@ -1,0 +1,117 @@
+# PHP
+*.log
+*.tmp
+*.temp
+*.cache
+*.swp
+*.swo
+*~
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# Database
+*.sql
+*.db
+*.sqlite
+*.sqlite3
+
+# Configuration files with sensitive data
+config/database.php
+config/local.php
+
+# Uploads and user content
+assets/uploads/*
+!assets/uploads/.gitkeep
+assets/resume/*
+!assets/resume/.gitkeep
+
+# Logs
+logs/
+*.log
+error.log
+access.log
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.project
+.settings/
+.buildpath
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Composer
+vendor/
+composer.lock
+
+# Node modules (if using any build tools)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build outputs
+dist/
+build/
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Temporary files
+tmp/
+temp/
+
+# Session files
+sessions/
+
+# Cache files
+cache/
+
+# XAMPP specific
+xampp/
+
+# WAMP specific
+wamp/
+
+# MAMP specific
+mamp/
+
+# Local development
+local/
+dev/
+
+# Production specific
+production/
+
+# Security
+.htaccess.local
+.htpasswd
+
+# Documentation build
+docs/build/
+
+# Test files
+test/
+tests/
+phpunit.xml
+.phpunit.result.cache
+
+# Coverage reports
+coverage/
+
+# PHPUnit
+.phpunit.result.cache

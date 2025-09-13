@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio API Test Suite</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: #0a0a0a;
+            color: #00ff00;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #00ffff;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px #00ffff;
+        }
+
+        .api-section {
+            background: rgba(0, 255, 0, 0.05);
+            border: 1px solid #00ff00;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .api-section h2 {
+            color: #00ff00;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #00ff00;
+            padding-bottom: 10px;
+        }
+
+        .endpoint {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #333;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .method {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .get { background: #4CAF50; color: white; }
+        .post { background: #2196F3; color: white; }
+        .put { background: #FF9800; color: white; }
+        .delete { background: #f44336; color: white; }
+
+        .url {
+            color: #00ffff;
+            font-family: monospace;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #00ff00, #00ffff);
+            border: none;
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: bold;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 0, 0.3);
+        }
+
+        .response {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 10px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .success { border-left: 4px solid #4CAF50; }
+        .error { border-left: 4px solid #f44336; }
+
+        .input-group {
+            margin: 10px 0;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #00ffff;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 8px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #00ff00;
+            border-radius: 3px;
+            color: #00ff00;
+            font-family: monospace;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #00ffff;
+            box-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .status-online { background: #4CAF50; }
+        .status-offline { background: #f44336; }
+
+        .loading {
+            color: #FF9800;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Portfolio Secret Keys API Test Suite</h1>
+        
+        <!-- API Status -->
+        <div class="api-section">
+            <h2><span class="status-indicator" id="statusIndicator"></span>API Status</h2>
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="url">/api/status</span>
+                <button class="btn" onclick="checkStatus()">Check Status</button>
+            </div>
+            <div id="statusResponse" class="response" style="display: none;"></div>
+        </div>
+
+        <!-- Secret Keys Management -->
+        <div class="api-section">
+            <h2>🔑 Secret Keys Management</h2>
+            
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="url">/api/secret-keys</span>
+                <button class="btn" onclick="getSecretKeys()">Get All Keys</button>
+            </div>
+            
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <span class="url">/api/secret-keys</span>
+                <button class="btn" onclick="createSecretKey()">Create New Key</button>
+            </div>
+            
+            <div class="endpoint">
+                <span class="method put">PUT</span>
+                <span class="url">/api/secret-keys?id=</span>
+                <div class="input-group">
+                    <input type="number" id="reactivateId" placeholder="Key ID to reactivate">
+                    <button class="btn" onclick="reactivateKey()">Reactivate Key</button>
+                </div>
+            </div>
+            
+            <div class="endpoint">
+                <span class="method delete">DELETE</span>
+                <span class="url">/api/secret-keys?id=</span>
+                <div class="input-group">
+                    <input type="number" id="deactivateId" placeholder="Key ID to deactivate">
+                    <button class="btn" onclick="deactivateKey()">Deactivate Key</button>
+                </div>
+            </div>
+            
+            <div id="keysResponse" class="response" style="display: none;"></div>
+        </div>
+
+        <!-- Authentication -->
+        <div class="api-section">
+            <h2>🔐 Authentication</h2>
+            
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <span class="url">/api/auth/verify</span>
+                <div class="input-group">
+                    <input type="text" id="verifyKey" placeholder="Secret key to verify">
+                    <button class="btn" onclick="verifyKey()">Verify Key</button>
+                </div>
+            </div>
+            
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <span class="url">/api/auth/login</span>
+                <div class="input-group">
+                    <label>Email:</label>
+                    <input type="email" id="loginEmail" placeholder="admin@portfolio.com">
+                    <label>Password:</label>
+                    <input type="password" id="loginPassword" placeholder="admin123">
+                    <button class="btn" onclick="adminLogin()">Login</button>
+                </div>
+            </div>
+            
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <span class="url">/api/auth/logout</span>
+                <button class="btn" onclick="adminLogout()">Logout</button>
+            </div>
+            
+            <div id="authResponse" class="response" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '/portfolio/api';
+        
+        function showResponse(elementId, data, isError = false) {
+            const element = document.getElementById(elementId);
+            element.style.display = 'block';
+            element.className = `response ${isError ? 'error' : 'success'}`;
+            element.textContent = JSON.stringify(data, null, 2);
+        }
+
+        function showLoading(elementId) {
+            const element = document.getElementById(elementId);
+            element.style.display = 'block';
+            element.className = 'response loading';
+            element.textContent = 'Loading...';
+        }
+
+        async function makeRequest(url, options = {}) {
+            try {
+                const response = await fetch(API_BASE + url, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...options.headers
+                    },
+                    ...options
+                });
+                
+                const data = await response.json();
+                return { success: response.ok, data, status: response.status };
+            } catch (error) {
+                return { success: false, data: { error: error.message }, status: 0 };
+            }
+        }
+
+        async function checkStatus() {
+            showLoading('statusResponse');
+            const result = await makeRequest('/status');
+            showResponse('statusResponse', result.data, !result.success);
+            
+            const indicator = document.getElementById('statusIndicator');
+            indicator.className = `status-indicator ${result.success ? 'status-online' : 'status-offline'}`;
+        }
+
+        async function getSecretKeys() {
+            showLoading('keysResponse');
+            const result = await makeRequest('/secret-keys');
+            showResponse('keysResponse', result.data, !result.success);
+        }
+
+        async function createSecretKey() {
+            showLoading('keysResponse');
+            const result = await makeRequest('/secret-keys', { method: 'POST' });
+            showResponse('keysResponse', result.data, !result.success);
+        }
+
+        async function reactivateKey() {
+            const keyId = document.getElementById('reactivateId').value;
+            if (!keyId) {
+                showResponse('keysResponse', { error: 'Key ID is required' }, true);
+                return;
+            }
+            
+            showLoading('keysResponse');
+            const result = await makeRequest(`/secret-keys?id=${keyId}`, { method: 'PUT' });
+            showResponse('keysResponse', result.data, !result.success);
+        }
+
+        async function deactivateKey() {
+            const keyId = document.getElementById('deactivateId').value;
+            if (!keyId) {
+                showResponse('keysResponse', { error: 'Key ID is required' }, true);
+                return;
+            }
+            
+            showLoading('keysResponse');
+            const result = await makeRequest(`/secret-keys?id=${keyId}`, { method: 'DELETE' });
+            showResponse('keysResponse', result.data, !result.success);
+        }
+
+        async function verifyKey() {
+            const key = document.getElementById('verifyKey').value;
+            if (!key) {
+                showResponse('authResponse', { error: 'Secret key is required' }, true);
+                return;
+            }
+            
+            showLoading('authResponse');
+            const result = await makeRequest('/auth/verify', {
+                method: 'POST',
+                body: JSON.stringify({ key })
+            });
+            showResponse('authResponse', result.data, !result.success);
+        }
+
+        async function adminLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!email || !password) {
+                showResponse('authResponse', { error: 'Email and password are required' }, true);
+                return;
+            }
+            
+            showLoading('authResponse');
+            const result = await makeRequest('/auth/login', {
+                method: 'POST',
+                body: JSON.stringify({ email, password })
+            });
+            showResponse('authResponse', result.data, !result.success);
+        }
+
+        async function adminLogout() {
+            showLoading('authResponse');
+            const result = await makeRequest('/auth/logout', { method: 'POST' });
+            showResponse('authResponse', result.data, !result.success);
+        }
+
+        // Check API status on page load
+        window.onload = function() {
+            checkStatus();
+        };
+    </script>
+</body>
+</html>
